@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abul Hasan Bin Omer — JARVIS Interface</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-ring"></div>
+      <div class="loader-ring r2"></div>
+      <div class="loader-ring r3"></div>
+      <div class="loader-arc-icon">
+        <svg viewBox="0 0 100 100" width="60" height="60">
+          <circle cx="50" cy="50" r="30" stroke="#e03a3a" stroke-width="3" fill="none"/>
+          <circle cx="50" cy="50" r="18" stroke="#4fc3f7" stroke-width="2" fill="none"/>
+          <circle cx="50" cy="50" r="6" fill="#e03a3a"/>
+          <line x1="50" y1="10" x2="50" y2="32" stroke="#4fc3f7" stroke-width="1.5"/>
+          <line x1="50" y1="68" x2="50" y2="90" stroke="#4fc3f7" stroke-width="1.5"/>
+          <line x1="10" y1="50" x2="32" y2="50" stroke="#4fc3f7" stroke-width="1.5"/>
+          <line x1="68" y1="50" x2="90" y2="50" stroke="#4fc3f7" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <p class="loader-text" id="loader-text">INITIALIZING JARVIS...</p>
+      <div class="loader-bar-wrap"><div class="loader-bar" id="loader-bar"></div></div>
+      <p class="loader-sub" id="loader-sub">Booting neural systems</p>
+    </div>
+  </div>
+
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="hud-corner tl"></div>
+  <div class="hud-corner tr"></div>
+  <div class="hud-corner bl"></div>
+  <div class="hud-corner br"></div>
+
+  <nav id="navbar">
+    <div class="nav-logo">
+      <span class="nav-arc">&#x2B21;</span>
+      <span>A.H.B.O</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#hero">HOME</a></li>
+      <li><a href="#about">ABOUT</a></li>
+      <li><a href="#skills">SKILLS</a></li>
+      <li><a href="#achievements">RECORD</a></li>
+      <li><a href="#education">EDUCATION</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+    </ul>
+    <div class="nav-status">
+      <span class="status-dot"></span>
+      <span class="status-label">SYSTEM ONLINE</span>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <ul>
+      <li><a href="#hero" class="mob-link">HOME</a></li>
+      <li><a href="#about" class="mob-link">ABOUT</a></li>
+      <li><a href="#skills" class="mob-link">SKILLS</a></li>
+      <li><a href="#achievements" class="mob-link">RECORD</a></li>
+      <li><a href="#education" class="mob-link">EDUCATION</a></li>
+      <li><a href="#contact" class="mob-link">CONTACT</a></li>
+    </ul>
+  </div>
+
+  <main>
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-scan-line"></div>
+      <div class="hero-content">
+        <div class="hero-badge">JARVIS PROTOCOL &#8212; ACTIVE</div>
+        <div class="profile-frame-wrap">
+          <div class="profile-outer-ring">
+            <div class="profile-mid-ring"></div>
+            <div class="profile-inner-ring"></div>
+            <div class="profile-img-bg">
+              <svg viewBox="0 0 120 120" class="profile-svg">
+                <defs>
+                  <radialGradient id="avatarGrad" cx="50%" cy="40%" r="60%">
+                    <stop offset="0%" stop-color="#1a2a4a"/>
+                    <stop offset="100%" stop-color="#0a0f1a"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="60" cy="60" r="58" fill="url(#avatarGrad)"/>
+                <circle cx="60" cy="42" r="16" fill="#4fc3f7" opacity="0.15"/>
+                <ellipse cx="60" cy="90" rx="26" ry="20" fill="#4fc3f7" opacity="0.1"/>
+                <text x="60" y="68" text-anchor="middle" font-size="38" fill="#4fc3f7" opacity="0.5" font-family="Orbitron">A</text>
+              </svg>
+            </div>
+          </div>
+          <div class="orbit o1"><div class="orbit-dot"></div></div>
+          <div class="orbit o2"><div class="orbit-dot red"></div></div>
+        </div>
+
+        <div class="hero-text">
+          <h1 class="hero-name">ABUL HASAN BIN OMER</h1>
+          <div class="hero-divider"></div>
+          <p class="hero-typed"><span id="typed-text"></span><span class="cursor">|</span></p>
+          <p class="hero-tagline">Public Speaker &nbsp;&middot;&nbsp; MUN Enthusiast &nbsp;&middot;&nbsp; Tech Explorer</p>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <span class="stat-val">AI/ML</span>
+              <span class="stat-label">SPECIALIZATION</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val">2028</span>
+              <span class="stat-label">GRADUATION</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val">HYD</span>
+              <span class="stat-label">BASE LOCATION</span>
+            </div>
+          </div>
+          <div class="hero-btns">
+            <a href="#contact" class="btn-primary">INITIATE CONTACT</a>
+            <a href="#about" class="btn-ghost">VIEW PROFILE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-hud-right">
+        <div class="hud-panel">
+          <div class="hud-panel-label">SYSTEM STATUS</div>
+          <div class="hud-meter"><span>AI CORE</span><div class="meter-bar"><div style="width:92%"></div></div><span>92%</span></div>
+          <div class="hud-meter"><span>ML ENGINE</span><div class="meter-bar"><div style="width:85%"></div></div><span>85%</span></div>
+          <div class="hud-meter"><span>LEADERSHIP</span><div class="meter-bar red"><div style="width:95%"></div></div><span>95%</span></div>
+          <div class="hud-meter"><span>RESEARCH</span><div class="meter-bar"><div style="width:78%"></div></div><span>78%</span></div>
+        </div>
+      </div>
+
+      <div class="scroll-hint">
+        <span>SCROLL</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-header">
+        <div class="section-line"></div>
+        <div class="section-label">// SYSTEM PROFILE</div>
+        <div class="section-line"></div>
+      </div>
+      <h2 class="section-title">ABOUT ME</h2>
+      <div class="about-grid">
+        <div class="about-card glass-card">
+          <div class="card-top-bar"></div>
+          <div class="about-icon">&#x1F9E0;</div>
+          <h3>WHO I AM</h3>
+          <p>A Computer Science Engineering student specializing in AI &amp; ML at Gurunanak Institutions, Hyderabad. I build at the intersection of intelligence, leadership, and innovation.</p>
+        </div>
+        <div class="about-card glass-card">
+          <div class="card-top-bar red"></div>
+          <div class="about-icon">&#x1F3AF;</div>
+          <h3>MISSION</h3>
+          <p>Build impactful AI products that solve real-world problems and operate at scale within the Middle East tech ecosystem &mdash; combining engineering depth with product thinking.</p>
+        </div>
+        <div class="about-card glass-card">
+          <div class="card-top-bar blue"></div>
+          <div class="about-icon">&#x1F680;</div>
+          <h3>PASSIONS</h3>
+          <p>Artificial Intelligence, Product Management, Public Speaking, Leadership, and Technology. I speak at TEDx, compete in MUN, and am obsessed with what&#39;s next.</p>
+        </div>
+      </div>
+      <div class="about-quote glass-card">
+        <div class="quote-marks">"</div>
+        <p>I am Iron Man.</p>
+        <span>&mdash; Tony Stark, and honestly, the energy I bring to every project.</span>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-header">
+        <div class="section-line"></div>
+        <div class="section-label">// CAPABILITIES MODULE</div>
+        <div class="section-line"></div>
+      </div>
+      <h2 class="section-title">SKILLS &amp; INTERESTS</h2>
+      <div class="skills-interests-wrap">
+        <div class="skills-col">
+          <div class="col-label">&mdash; CORE SKILLS &mdash;</div>
+          <div class="skill-grid">
+            <div class="skill-hex" data-skill="Artificial Intelligence"><div class="hex-inner"><span class="hex-icon">&#x26A1;</span><span>AI</span></div></div>
+            <div class="skill-hex" data-skill="Machine Learning"><div class="hex-inner"><span class="hex-icon">&#x1F916;</span><span>ML</span></div></div>
+            <div class="skill-hex" data-skill="Product Management"><div class="hex-inner"><span class="hex-icon">&#x1F4E6;</span><span>PM</span></div></div>
+            <div class="skill-hex" data-skill="Public Speaking"><div class="hex-inner"><span class="hex-icon">&#x1F399;&#xFE0F;</span><span>SPEAK</span></div></div>
+            <div class="skill-hex" data-skill="Leadership"><div class="hex-inner"><span class="hex-icon">&#x1F451;</span><span>LEAD</span></div></div>
+            <div class="skill-hex" data-skill="Research"><div class="hex-inner"><span class="hex-icon">&#x1F52C;</span><span>RSCH</span></div></div>
+            <div class="skill-hex" data-skill="Event Management"><div class="hex-inner"><span class="hex-icon">&#x1F4CB;</span><span>EVNT</span></div></div>
+            <div class="skill-hex" data-skill="Content Creation"><div class="hex-inner"><span class="hex-icon">&#x270D;&#xFE0F;</span><span>CNTNT</span></div></div>
+          </div>
+        </div>
+        <div class="interests-col">
+          <div class="col-label">&mdash; INTEREST VECTORS &mdash;</div>
+          <div class="interest-list">
+            <div class="interest-item glass-card"><span class="int-icon">&#x1F3DB;&#xFE0F;</span><div><div class="int-title">Model United Nations</div><div class="int-sub">Diplomacy through structured debate</div></div></div>
+            <div class="interest-item glass-card"><span class="int-icon">&#x1F9AC;</span><div><div class="int-title">AI Startups &amp; Innovation</div><div class="int-sub">Building tomorrow's infrastructure</div></div></div>
+            <div class="interest-item glass-card"><span class="int-icon">&#x1F987;</span><div><div class="int-title">Superhero Lore &amp; Batman</div><div class="int-sub">Strategy, mythology, and legacy</div></div></div>
+            <div class="interest-item glass-card"><span class="int-icon">&#x1F30D;</span><div><div class="int-title">Middle East Tech Ecosystem</div><div class="int-sub">NEOM, Dubai, the next frontier</div></div></div>
+            <div class="interest-item glass-card"><span class="int-icon">&#x1F454;</span><div><div class="int-title">Fashion &amp; Personal Branding</div><div class="int-sub">Identity as a strategic asset</div></div></div>
+            <div class="interest-item glass-card"><span class="int-icon">&#x1F4AA;</span><div><div class="int-title">Gym &amp; Self Improvement</div><div class="int-sub">Iron sharpens iron</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="skill-tooltip" id="skill-tooltip"></div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements">
+      <div class="section-header">
+        <div class="section-line"></div>
+        <div class="section-label">// MISSION LOG</div>
+        <div class="section-line"></div>
+      </div>
+      <h2 class="section-title">ACHIEVEMENTS</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="tl-node"></div>
+          <div class="tl-content glass-card">
+            <div class="tl-icon">&#x1F3A4;</div>
+            <h3>TEDxGNI Public Speaker</h3>
+            <p>Conducted and organized high-impact technical and professional events, commanding the stage with clarity and confidence at Gurunanak Institutions.</p>
+            <div class="tl-tag">Public Speaking</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-node red"></div>
+          <div class="tl-content glass-card">
+            <div class="tl-icon">&#x1F517;</div>
+            <h3>LinkedIn Mastery Session</h3>
+            <p>Attended an intensive professional branding workshop to build and leverage the world's largest professional network for career acceleration.</p>
+            <div class="tl-tag red">Professional Dev</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-node"></div>
+          <div class="tl-content glass-card">
+            <div class="tl-icon">&#x1F4C4;</div>
+            <h3>Research Paper Writing Workshop</h3>
+            <p>Trained in academic research methodology, structured writing, and navigating scholarly publishing &mdash; laying groundwork for AI/ML research contributions.</p>
+            <div class="tl-tag">Research</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-node red"></div>
+          <div class="tl-content glass-card">
+            <div class="tl-icon">&#x1F3DB;&#xFE0F;</div>
+            <h3>MUN Organizer &amp; Delegate</h3>
+            <p>Organized and actively participated in Model United Nations activities &mdash; building diplomacy, argumentation, and geopolitical strategy skills.</p>
+            <div class="tl-tag red">Leadership</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-node"></div>
+          <div class="tl-content glass-card">
+            <div class="tl-icon">&#x1F3C6;</div>
+            <h3>Student Leadership &amp; Event Management</h3>
+            <p>Active contributor to student governance and campus culture &mdash; managing logistics, leading teams, and executing multi-stage institutional events.</p>
+            <div class="tl-tag">Leadership</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="section-header">
+        <div class="section-line"></div>
+        <div class="section-label">// TRAINING DATA</div>
+        <div class="section-line"></div>
+      </div>
+      <h2 class="section-title">EDUCATION</h2>
+      <div class="edu-card glass-card">
+        <div class="edu-left">
+          <div class="edu-logo-ring">
+            <div class="edu-logo-inner">GNI</div>
+          </div>
+        </div>
+        <div class="edu-right">
+          <div class="edu-degree">B.Tech &mdash; Computer Science Engineering</div>
+          <div class="edu-spec">Specialization: Artificial Intelligence &amp; Machine Learning</div>
+          <div class="edu-inst">Gurunanak Institutions, Hyderabad</div>
+          <div class="edu-year">2024 &mdash; 2028</div>
+          <div class="edu-tags">
+            <span class="edu-tag">Python</span>
+            <span class="edu-tag">Machine Learning</span>
+            <span class="edu-tag">Neural Networks</span>
+            <span class="edu-tag">Data Science</span>
+            <span class="edu-tag">AI Systems</span>
+          </div>
+        </div>
+        <div class="edu-status-badge">
+          <span class="status-dot pulse"></span> ACTIVE
+        </div>
+      </div>
+
+      <div class="vision-block glass-card">
+        <div class="vision-label">// NEXT OBJECTIVE</div>
+        <p class="vision-text">Future AI Product Manager &amp; Entrepreneur &mdash; building AI-native products for the Middle East tech ecosystem. Target: Internship in Data Science / AI Product by 2025.</p>
+        <div class="vision-bar">
+          <div class="vision-progress" id="vision-prog"></div>
+        </div>
+        <div class="vision-markers">
+          <span>B.Tech</span><span>Internship</span><span>AI PM</span><span>Founder</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-header">
+        <div class="section-line"></div>
+        <div class="section-label">// COMMUNICATION ARRAY</div>
+        <div class="section-line"></div>
+      </div>
+      <h2 class="section-title">CONTACT</h2>
+      <div class="contact-wrap">
+        <p class="contact-sub">Initiating connection... Select your preferred channel.</p>
+        <div class="contact-cards">
+          <a href="https://linkedin.com/in/abul-hasan-bin-omer" target="_blank" class="contact-card glass-card">
+            <div class="cc-icon linkedin-icon">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="#4fc3f7"><path d="M20.447 20.452H17.21v-5.569c0-1.328-.024-3.037-1.852-3.037-1.854 0-2.137 1.448-2.137 2.942v5.664H9.986V9h3.102v1.561h.044c.432-.818 1.487-1.681 3.059-1.681 3.27 0 3.874 2.152 3.874 4.95v6.622zM5.337 7.433a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6zM6.954 20.452H3.72V9h3.234v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </div>
+            <div class="cc-text">
+              <span class="cc-label">LINKEDIN</span>
+              <span class="cc-handle">@abul-hasan-bin-omer</span>
+            </div>
+            <div class="cc-arrow">&#x2192;</div>
+          </a>
+          <a href="https://github.com/abulhasan" target="_blank" class="contact-card glass-card">
+            <div class="cc-icon github-icon">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="#ffffff"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.6.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </div>
+            <div class="cc-text">
+              <span class="cc-label">GITHUB</span>
+              <span class="cc-handle">@abulhasan</span>
+            </div>
+            <div class="cc-arrow">&#x2192;</div>
+          </a>
+          <a href="mailto:abulhasan@email.com" class="contact-card glass-card">
+            <div class="cc-icon email-icon">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="#e03a3a"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </div>
+            <div class="cc-text">
+              <span class="cc-label">EMAIL</span>
+              <span class="cc-handle">Send a message</span>
+            </div>
+            <div class="cc-arrow">&#x2192;</div>
+          </a>
+        </div>
+        <div class="contact-hud glass-card">
+          <div class="hud-scan"><div class="hud-scan-line"></div></div>
+          <p class="hud-status-text">
+            <span class="status-dot pulse"></span>
+            JARVIS IS ONLINE &mdash; Response time: &lt; 24 hours
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">&#x2B21; A.H.B.O</div>
+      <p>Abul Hasan Bin Omer &copy; 2026 &mdash; All Systems Operational</p>
+      <p class="footer-sub">Built with code, caffeine, and Iron Man energy.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
